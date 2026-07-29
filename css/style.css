@@ -1,0 +1,280 @@
+/* ========================================
+   全国叶绿素a/b含量反演数据产品
+   极简学术风格 · V3
+   ======================================== */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --green-dark:   #1b4332;
+    --green-main:   #2d6a4f;
+    --green-mid:    #40916c;
+    --green-light:  #52b788;
+    --green-pale:   #d8f3dc;
+    --green-bg:     #f0faf4;
+    --text:         #1a1a1a;
+    --text-2:       #555;
+    --text-3:       #888;
+    --bg:           #ffffff;
+    --bg-alt:       #f7f9f8;
+    --border:       #e2e8e4;
+    --mono:         "JetBrains Mono", "Fira Code", "Courier New", monospace;
+    --sans:         "Noto Sans SC", "WenQuanYi Micro Hei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+a { color: var(--green-main); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--green-dark); }
+code {
+    font-family: var(--mono);
+    font-size: .88em;
+    background: var(--green-bg);
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: var(--green-dark);
+}
+ul { list-style: none; }
+
+/* ---------- Layout ---------- */
+.main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px 20px; }
+.container { max-width: 760px; width: 100%; }
+
+/* ---------- Title ---------- */
+.title {
+    font-size: 1.7rem;
+    font-weight: 800;
+    text-align: center;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+.subtitle {
+    text-align: center;
+    font-size: 1rem;
+    color: var(--green-mid);
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+/* ---------- Intro ---------- */
+.intro {
+    background: var(--green-bg);
+    border-left: 4px solid var(--green-main);
+    border-radius: 0 8px 8px 0;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+}
+.intro p {
+    font-size: .93rem;
+    color: var(--text-2);
+    margin-bottom: 12px;
+    line-height: 1.85;
+}
+.intro p:last-child { margin-bottom: 0; }
+
+/* ---------- Download Cards (首页) ---------- */
+.downloads {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 48px;
+}
+.download-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 36px 24px;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all .25s;
+}
+.download-card:hover {
+    border-color: var(--green-main);
+    box-shadow: 0 6px 24px rgba(45,106,79,.12);
+    transform: translateY(-3px);
+    color: var(--text);
+}
+.dc-icon { font-size: 2.6rem; margin-bottom: 14px; }
+.download-card h2 {
+    font-size: 1.15rem;
+    color: var(--green-main);
+    margin-bottom: 8px;
+}
+.download-card p {
+    font-size: .85rem;
+    color: var(--text-3);
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+.dc-btn {
+    display: inline-block;
+    padding: 8px 22px;
+    background: var(--green-main);
+    color: #fff;
+    border-radius: 6px;
+    font-size: .88rem;
+    font-weight: 600;
+    transition: background .2s;
+}
+.download-card:hover .dc-btn { background: var(--green-dark); }
+
+/* ---------- Back Link (子页) ---------- */
+.back-link {
+    display: inline-block;
+    font-size: .88rem;
+    color: var(--green-mid);
+    margin-bottom: 24px;
+}
+.back-link:hover { color: var(--green-dark); }
+
+/* ---------- Code Modules (代码页) ---------- */
+.code-modules {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-bottom: 48px;
+}
+.module-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    transition: border-color .25s, box-shadow .25s;
+}
+.module-card:hover {
+    border-color: var(--green-light);
+    box-shadow: 0 4px 16px rgba(45,106,79,.08);
+}
+.module-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.module-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--green-main);
+    color: #fff;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: .95rem;
+    flex-shrink: 0;
+}
+.module-card h2 {
+    font-size: 1.2rem;
+    color: var(--green-dark);
+}
+.module-desc {
+    font-size: .9rem;
+    color: var(--text-2);
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+.module-files {
+    margin-bottom: 20px;
+}
+.module-files li {
+    font-size: .85rem;
+    color: var(--text-2);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+}
+.module-files li::before {
+    content: '·';
+    position: absolute;
+    left: 4px;
+    color: var(--green-light);
+    font-weight: 700;
+}
+.module-btn {
+    display: inline-block;
+    padding: 10px 24px;
+    background: var(--green-main);
+    color: #fff;
+    border-radius: 6px;
+    font-size: .9rem;
+    font-weight: 600;
+    transition: background .2s;
+}
+.module-btn:hover { background: var(--green-dark); color: #fff; }
+
+/* ---------- Flow Bar ---------- */
+.flow-note {
+    background: var(--green-bg);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+}
+.flow-note h3 {
+    font-size: 1rem;
+    color: var(--green-dark);
+    margin-bottom: 14px;
+    text-align: center;
+}
+.flow-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.flow-item {
+    padding: 6px 14px;
+    background: #fff;
+    border: 1px solid var(--green-light);
+    border-radius: 6px;
+    font-size: .85rem;
+    color: var(--green-main);
+    font-weight: 500;
+}
+.flow-item.highlight {
+    background: var(--green-main);
+    color: #fff;
+    border-color: var(--green-main);
+    font-weight: 700;
+}
+.flow-arrow {
+    color: var(--green-light);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: .82rem;
+    color: var(--text-3);
+}
+.footer p { margin-bottom: 4px; }
+.footer-contact { font-size: .8rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+    .title { font-size: 1.35rem; }
+    .downloads { grid-template-columns: 1fr; }
+    .module-card { padding: 24px 20px; }
+    .flow-bar { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+    .main { padding: 40px 16px; }
+}

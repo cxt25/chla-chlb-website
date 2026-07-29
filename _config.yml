@@ -1,0 +1,17 @@
+# GitHub Pages 配置
+title: "全国叶绿素a/b含量反演数据产品"
+description: "基于改进RROSAIL模型的全国叶绿素a与叶绿素b含量反演数据与代码"
+baseurl: ""
+url: ""
+
+# 注意：本站为纯静态站点，不需要 Jekyll 主题
+# .nojekyll 文件已存在，Jekyll 会完全跳过构建
+# 以下 theme 设置已被注释，作为双重保险
+# theme: none
+
+plugins: []
+exclude:
+  - README.md
+  - .gitignore
+  - "*.py"
+  - "*.ipynb"

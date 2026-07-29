@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全国叶绿素a/b反演数据 | 改进RROSAIL模型</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="main">
+        <div class="container">
+
+            <!-- 标题 -->
+            <h1 class="title">
+                全国叶绿素a/b含量反演数据产品
+            </h1>
+            <p class="subtitle">
+                基于改进RROSAIL模型
+            </p>
+
+            <!-- 简介 -->
+            <section class="intro">
+                <p>
+                    本网站提供基于改进RROSAIL（Red-edge-optimized Soil-Adjusted Inverted Leaf）模型反演得到的全国叶绿素a与叶绿素b含量数据，以及完整的模型处理代码。
+                </p>
+                <p>
+                    模型利用660nm与642nm处叶绿素a/b吸收系数差分敏感性，构建联合代价函数，实现叶绿素a与叶绿素b的独立定量反演，避免了传统经验比值估算的误差。数据覆盖全国34个省级行政区，空间分辨率30m，时间跨度为2023年生长季（4—10月）。
+                </p>
+                <p>
+                    所有数据产品以CSV格式提供，代码以模块化Python包形式开源，支持全流程复现。
+                </p>
+            </section>
+
+            <!-- 两个入口 -->
+            <section class="downloads">
+                <a href="data/chla_chlb_national.csv" class="download-card" download>
+                    <div class="dc-icon">📊</div>
+                    <h2>数据下载</h2>
+                    <p>全国叶绿素a/b像元级反演结果（CSV格式）</p>
+                    <span class="dc-btn">点击下载</span>
+                </a>
+
+                <a href="pages/code.html" class="download-card">
+                    <div class="dc-icon">💻</div>
+                    <h2>代码下载</h2>
+                    <p>改进RROSAIL模型全流程处理代码</p>
+                    <span class="dc-btn">查看代码 →</span>
+                </a>
+            </section>
+
+            <!-- 页脚 -->
+            <footer class="footer">
+                <p>© 2026 全国叶绿素a/b含量反演数据产品 · 论文支撑材料</p>
+                <p class="footer-contact">联系：your-email@example.com</p>
+            </footer>
+
+        </div>
+    </main>
+
+</body>
+</html>

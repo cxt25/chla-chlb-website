@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>代码下载 - 改进RROSAIL模型</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <main class="main">
+        <div class="container">
+
+            <!-- 返回 -->
+            <a href="../index.html" class="back-link">← 返回首页</a>
+
+            <!-- 标题 -->
+            <h1 class="title">代码下载</h1>
+            <p class="subtitle">改进RROSAIL模型全流程处理代码</p>
+
+            <!-- 简介 -->
+            <section class="intro">
+                <p>
+                    以下三个模块对应反演流程的三个核心阶段，每个模块可独立下载使用。建议按①→②→③的顺序执行，各模块之间通过标准化的CSV/NPZ中间文件衔接。
+                </p>
+            </section>
+
+            <!-- 三个代码模块 -->
+            <section class="code-modules">
+
+                <!-- 模块1：卫星数据校正 -->
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-num">①</span>
+                        <h2>卫星数据校正</h2>
+                    </div>
+                    <p class="module-desc">
+                        原始卫星影像的预处理流水线：辐射定标 → 大气校正（6S）→ 几何校正 → 拼接裁剪 → 云掩膜。输入为Sentinel-2/MSI或Landsat-8/OLI Level-1C影像，输出为地表反射率影像（SR）。
+                    </p>
+                    <ul class="module-files">
+                        <li><code>radiometric_calib.py</code> — 辐射定标（DN → 反射率）</li>
+                        <li><code>atmospheric_corr.py</code> — 6S大气校正</li>
+                        <li><code>geometric_corr.py</code> — 几何校正与配准</li>
+                        <li><code>mosaic_clip.py</code> — 影像拼接与中国边界裁剪</li>
+                        <li><code>cloud_mask.py</code> — Fmask云/阴影检测</li>
+                        <li><code>run_all.py</code> — 流水线主入口</li>
+                    </ul>
+                    <a href="../data/code_satellite_correction.zip" class="module-btn" download>
+                        ⬇ 下载卫星数据校正代码
+                    </a>
+                </div>
+
+                <!-- 模块2：改进PROSAIL模型 -->
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-num">②</span>
+                        <h2>改进PROSAIL模型</h2>
+                    </div>
+                    <p class="module-desc">
+                        改进RROSAIL+模型核心实现：PROSPECT叶片光学属性计算、SAIL冠层辐射传输、Chl-a/b独立分离机制、冠层-叶片参数耦合优化、先验约束。这是论文的核心算法模块。
+                    </p>
+                    <ul class="module-files">
+                        <li><code>prospect_leaf.py</code> — PROSPECT叶片光学模型</li>
+                        <li><code>sail_canopy.py</code> — SAIL冠层辐射传输</li>
+                        <li><code>rrosail_plus.py</code> — ★ 改进RROSAIL+模型主体</li>
+                        <li><code>chl_ab_separation.py</code> — Chl-a/b独立分离算法</li>
+                        <li><code>coupled_optimization.py</code> — 冠层-叶片耦合优化</li>
+                        <li><code>config.yaml</code> — 模型参数配置文件</li>
+                    </ul>
+                    <a href="../data/code_improved_prosail.zip" class="module-btn" download>
+                        ⬇ 下载改进PROSAIL模型代码
+                    </a>
+                </div>
+
+                <!-- 模块3：LUT查找表反演 -->
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-num">③</span>
+                        <h2>LUT查找表反演</h2>
+                    </div>
+                    <p class="module-desc">
+                        基于查找表（Look-Up Table）的批量参数反演：在参数空间均匀采样构建LUT，对每个像元遍历LUT求最小联合代价，输出Chl-a、Chl-b及LAI。支持多进程并行加速。
+                    </p>
+                    <ul class="module-files">
+                        <li><code>lut_builder.py</code> — 参数空间采样与LUT构建</li>
+                        <li><code>cost_function.py</code> — 联合代价函数（光谱+先验）</li>
+                        <li><code>lut_inverter.py</code> — LUT遍历反演引擎</li>
+                        <li><code>batch_run.py</code> — 批量像元反演（多进程）</li>
+                        <li><code>quality_filter.py</code> — 结果质量过滤</li>
+                        <li><code>export_csv.py</code> — 导出最终CSV结果</li>
+                    </ul>
+                    <a href="../data/code_lut_inversion.zip" class="module-btn" download>
+                        ⬇ 下载LUT查找表反演代码
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- 流程示意 -->
+            <section class="flow-note">
+                <h3>运行流程</h3>
+                <div class="flow-bar">
+                    <span class="flow-item">① 卫星数据校正</span>
+                    <span class="flow-arrow">→</span>
+                    <span class="flow-item">② 改进PROSAIL模型</span>
+                    <span class="flow-arrow">→</span>
+                    <span class="flow-item">③ LUT查找表反演</span>
+                    <span class="flow-arrow">→</span>
+                    <span class="flow-item highlight">CSV结果输出</span>
+                </div>
+            </section>
+
+            <!-- 页脚 -->
+            <footer class="footer">
+                <p>© 2026 全国叶绿素a/b含量反演数据产品 · 论文支撑材料</p>
+                <p class="footer-contact">联系：your-email@example.com</p>
+            </footer>
+
+        </div>
+    </main>
+
+</body>
+</html>
